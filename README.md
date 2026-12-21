@@ -21,12 +21,50 @@ A single-user PHP and MySQL application for managing personal tasks. The working
 
 ```mermaid
 erDiagram
-    CATEGORIES ||--o{ TASKS : categorizes
-    PRIORITIES ||--o{ TASKS : ranks
-    STATUSES ||--o{ TASKS : describes
+    CATEGORIES ||..o{ TASKS : categorizes
+    PRIORITIES ||..o{ TASKS : ranks
+    STATUSES ||..o{ TASKS : describes
     TASKS ||--o{ TASKS_TAGS : has
-    TAGS ||--o{ TASKS_TAGS : labels
+    TAGS ||--o{ TASKS_TAGS : assigned_through
+
+    CATEGORIES {
+        int idCategory PK
+        varchar(50) categoryName UK
+    }
+    PRIORITIES {
+        int idPriority PK
+        varchar(30) priorityName UK
+        tinyint sortOrder UK
+    }
+    STATUSES {
+        int idStatus PK
+        varchar(20) statusCode UK
+        varchar(30) statusName UK
+    }
+    TASKS {
+        int idTask PK
+        varchar(100) titleTask
+        text descriptionTask "optional"
+        date deadlineTask "optional"
+        datetime createdTask
+        datetime updatedTask
+        tinyint progressTask "0 to 100"
+        datetime archivedTask "empty for active tasks"
+        int idCategory FK
+        int idPriority FK
+        int idStatus FK
+    }
+    TASKS_TAGS {
+        int idTask PK, FK
+        int idTag PK, FK
+    }
+    TAGS {
+        int idTag PK
+        varchar(50) tagName UK
+    }
 ```
+
+**PK** marks a primary key, **FK** a foreign key, and **UK** a unique key. In `tasks_tags`, `idTask` and `idTag` form one composite primary key.
 
 A task requires one category, priority and status. Its description and deadline are optional. Lookup tables let multiple tasks share the same category, priority or status. `tasks_tags` models the many-to-many relation and uses both foreign keys as its primary key. Deleting a task or tag removes its assignments. The status determines whether a task is completed. The separate progress field records partial progress.
 

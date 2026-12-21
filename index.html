@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Manager | Application mockup</title>
+  <link rel="stylesheet" href="public/styles.css">
+  <script src="preview.js" defer></script>
+  <script src="public/task-descriptions.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-nav">
+      <a class="brand" href="#top"><img src="public/task-manager.png" width="36" height="36" alt=""> Task Manager</a>
+      <nav aria-label="Main navigation">
+        <a href="#tasks">Tasks</a>
+        <a href="#reports">Reports</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <header class="page-header">
+      <div>
+        <h1>Task overview</h1>
+        <p>Sample tasks and reports for the PHP &amp; MySQL project.</p>
+      </div>
+      <button type="button" class="primary" id="new-task">+ New task</button>
+    </header>
+
+    <section class="panel filter-panel" id="filters" aria-labelledby="filters-heading">
+      <h2 id="filters-heading">Search and filters</h2>
+      <form class="filters" role="search" aria-label="Task filters">
+        <label class="search">Search <input type="search" name="q" placeholder="Title, description or tag"></label>
+        <label>Category <select name="category"><option>All categories</option><option>Study</option><option>Work</option><option>Sport</option><option>Home</option></select></label>
+        <label>Status <select name="status"><option>All statuses</option><option>Pending</option><option>In Progress</option><option>Completed</option><option>Cancelled</option></select></label>
+        <label>Priority <select name="priority"><option>All priorities</option><option>Low</option><option>Medium</option><option>High</option></select></label>
+        <label>Created from <input type="text" name="created_from" placeholder="YYYY-MM-DD" maxlength="10" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" title="Use YYYY-MM-DD"></label>
+        <label>Created through <input type="text" name="created_through" placeholder="YYYY-MM-DD" maxlength="10" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" title="Use YYYY-MM-DD"></label>
+        <label class="sort">Sort by <select name="sort"><option>Due date (earliest first)</option><option>Newest first</option><option>Priority (highest first)</option><option>Title (A to Z)</option></select></label>
+        <button type="button" disabled>Apply filters</button>
+      </form>
+    </section>
+
+    <section class="panel" id="tasks" aria-labelledby="tasks-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="tasks-heading">Tasks</h2>
+          <p>Applying filters and changing statuses will require the PHP backend.</p>
+        </div>
+      </div>
+      <dl class="metrics" aria-label="Task totals">
+        <div><dt>Total</dt><dd>6</dd></div>
+        <div><dt><span class="dot pending"></span>Pending</dt><dd>2</dd></div>
+        <div><dt><span class="dot in-progress"></span>In progress</dt><dd>2</dd></div>
+        <div><dt><span class="dot completed"></span>Completed</dt><dd>1</dd></div>
+        <div><dt><span class="dot cancelled"></span>Cancelled</dt><dd>1</dd></div>
+      </dl>
+      <p class="table-hint">Scroll the table to see due dates and edit actions.</p>
+      <div class="table-scroll" role="region" aria-label="Sample tasks table" tabindex="0">
+        <table>
+          <thead>
+            <tr><th scope="col">Task</th><th scope="col" class="category-column">Category</th><th scope="col" class="tags-column">Tags</th><th scope="col" class="priority-column">Priority</th><th scope="col" class="status-column">Status</th><th scope="col" class="date-column" aria-sort="ascending">Due date</th><th scope="col" class="actions-column">Actions</th></tr>
+          </thead>
+          <tbody>
+            <tr class="priority-high" data-tags="important, urgent">
+              <th scope="row">Finish Database Report<span class="task-description">Complete the MySQL and MongoDB report. Review the relational database schema, explain the relationships between tasks and tags, and include examples of the queries used to build the dashboard.</span></th><td><span class="category-pill study">Study</span></td><td class="task-tags"><ul class="tag-list"><li class="tag-pill" title="important">important</li><li class="tag-pill" title="urgent">urgent</li></ul></td><td><span class="badge">High</span></td><td><select class="status-control in-progress" aria-label="Status for Finish Database Report" disabled><option>Pending</option><option selected>In Progress</option><option>Completed</option><option>Cancelled</option></select></td><td><time datetime="2026-12-02">2 Dec 2026</time></td><td><button type="button" class="edit" aria-label="Edit Finish Database Report">Edit</button></td>
+            </tr>
+            <tr class="priority-medium" data-tags="home">
+              <th scope="row">Gym Training<span class="task-description">Leg day workout session.</span></th><td><span class="category-pill sport">Sport</span></td><td class="task-tags"><ul class="tag-list"><li class="tag-pill" title="home">home</li></ul></td><td><span class="badge">Medium</span></td><td><select class="status-control pending" aria-label="Status for Gym Training" disabled><option selected>Pending</option><option>In Progress</option><option>Completed</option><option>Cancelled</option></select></td><td><time datetime="2026-12-03">3 Dec 2026</time></td><td><button type="button" class="edit" aria-label="Edit Gym Training">Edit</button></td>
+            </tr>
+            <tr class="priority-medium" data-tags="important">
+              <th scope="row">Team Meeting<span class="task-description">Prepare the project discussion.</span></th><td><span class="category-pill work">Work</span></td><td class="task-tags"><ul class="tag-list"><li class="tag-pill" title="important">important</li></ul></td><td><span class="badge">Medium</span></td><td><select class="status-control completed" aria-label="Status for Team Meeting" disabled><option>Pending</option><option>In Progress</option><option selected>Completed</option><option>Cancelled</option></select></td><td><time datetime="2026-12-04">4 Dec 2026</time></td><td><button type="button" class="edit" aria-label="Edit Team Meeting">Edit</button></td>
+            </tr>
+            <tr class="priority-high" data-tags="">
+              <th scope="row">Review SQL Notes<span class="task-description">Review joins and aggregation before class.</span></th><td><span class="category-pill study">Study</span></td><td class="task-tags">—</td><td><span class="badge">High</span></td><td><select class="status-control in-progress" aria-label="Status for Review SQL Notes" disabled><option>Pending</option><option selected>In Progress</option><option>Completed</option><option>Cancelled</option></select></td><td><time datetime="2026-12-06">6 Dec 2026</time></td><td><button type="button" class="edit" aria-label="Edit Review SQL Notes">Edit</button></td>
+            </tr>
+            <tr class="priority-low" data-tags="home">
+              <th scope="row">Buy Groceries<span class="task-description">Check the pantry and buy what is missing.</span></th><td><span class="category-pill home">Home</span></td><td class="task-tags"><ul class="tag-list"><li class="tag-pill" title="home">home</li></ul></td><td><span class="badge">Low</span></td><td><select class="status-control pending" aria-label="Status for Buy Groceries" disabled><option selected>Pending</option><option>In Progress</option><option>Completed</option><option>Cancelled</option></select></td><td><time datetime="2026-12-07">7 Dec 2026</time></td><td><button type="button" class="edit" aria-label="Edit Buy Groceries">Edit</button></td>
+            </tr>
+            <tr class="priority-medium is-cancelled" data-tags="">
+              <th scope="row">Draft Project Agenda<span class="task-description">Send a draft agenda to the team.</span></th><td><span class="category-pill work">Work</span></td><td class="task-tags">—</td><td><span class="badge">Medium</span></td><td><select class="status-control cancelled" aria-label="Status for Draft Project Agenda" disabled><option>Pending</option><option>In Progress</option><option>Completed</option><option selected>Cancelled</option></select></td><td><span class="muted">No due date</span></td><td><button type="button" class="edit" aria-label="Edit Draft Project Agenda">Edit</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="reports" aria-labelledby="reports-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="reports-heading">Reports</h2>
+          <p>Sample counts for all six tasks. The category, status, priority and creation-date filters will also apply here.</p>
+        </div>
+      </div>
+      <div class="charts">
+        <section class="panel chart" aria-labelledby="status-chart">
+          <h3 id="status-chart">Tasks by status</h3>
+          <ul>
+            <li class="pending"><span>Pending</span><span>2</span><i class="two" aria-hidden="true"></i></li>
+            <li class="in-progress"><span>In Progress</span><span>2</span><i class="two" aria-hidden="true"></i></li>
+            <li class="completed"><span>Completed</span><span>1</span><i class="one" aria-hidden="true"></i></li>
+            <li class="cancelled"><span>Cancelled</span><span>1</span><i class="one" aria-hidden="true"></i></li>
+          </ul>
+        </section>
+        <section class="panel chart" aria-labelledby="priority-chart">
+          <h3 id="priority-chart">Tasks by priority</h3>
+          <ul>
+            <li class="priority-high"><span>High</span><span>2</span><i class="two" aria-hidden="true"></i></li>
+            <li class="priority-medium"><span>Medium</span><span>3</span><i class="three" aria-hidden="true"></i></li>
+            <li class="priority-low"><span>Low</span><span>1</span><i class="one" aria-hidden="true"></i></li>
+          </ul>
+        </section>
+        <section class="panel chart" aria-labelledby="category-chart">
+          <h3 id="category-chart">Tasks by category</h3>
+          <ul>
+            <li><span>Study</span><span>2</span><i class="two" aria-hidden="true"></i></li>
+            <li><span>Work</span><span>2</span><i class="two" aria-hidden="true"></i></li>
+            <li><span>Sport</span><span>1</span><i class="one" aria-hidden="true"></i></li>
+            <li><span>Home</span><span>1</span><i class="one" aria-hidden="true"></i></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="task-dialog" aria-labelledby="dialog-heading" aria-describedby="dialog-note">
+    <form method="dialog" id="task-form">
+      <h2 id="dialog-heading">New task</h2>
+      <p id="dialog-note">Form preview. Saving changes will require the PHP backend.</p>
+      <div class="task-fields">
+        <label class="full">Title <input name="title" maxlength="100" required autofocus></label>
+        <label class="full">Description <textarea name="description" rows="3"></textarea></label>
+        <label>Category <select name="category" required><option value="">Choose a category</option><option>Study</option><option>Work</option><option>Sport</option><option>Home</option></select></label>
+        <label>Priority <select name="priority" required><option value="">Choose a priority</option><option>Low</option><option>Medium</option><option>High</option></select></label>
+        <label>Status <select name="status" required><option>Pending</option><option>In Progress</option><option>Completed</option><option>Cancelled</option></select></label>
+        <label>Due date <input name="deadline" type="date"></label>
+        <label class="full">Tags <input name="tags" placeholder="e.g. important, urgent" aria-describedby="tags-help"><small id="tags-help">Separate up to 4 tags with commas.</small></label>
+      </div>
+      <div class="dialog-actions">
+        <button type="submit" formnovalidate>Close</button>
+        <button type="button" disabled>Save task</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
